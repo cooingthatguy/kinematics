@@ -21,9 +21,17 @@ git branch -m main
 
 ### Connect online repo
 git remote add origin https://github.com/YOUR_USERNAME/kinematics.git
+git remote set-url origin https://github.com/cooingthatguy/kinematics.git
 
 ### Check repo connection
 git remote -v
 
 ### Push changes to online
 git push -u origin main
+
+### See commits
+git log --oneline
+
+### Revert commit
+git revert <id>
+git revert 03b7987
