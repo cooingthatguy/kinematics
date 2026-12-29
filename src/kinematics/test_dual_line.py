@@ -16,13 +16,16 @@ font = pygame.font.Font(None, size = 36)
 arm1_line_length = 300
 arm1_line_angle = 0
 arm1_anchor_pos = pygame.Vector2(x = screen.get_width() / 2, y = screen.get_height() / 2)
-arm1_end_pos = pygame.Vector2(arm1_anchor_pos.x + arm1_line_length, arm1_anchor_pos.y)
+arm1_end_pos = pygame.Vector2(x = arm1_anchor_pos.x + arm1_line_length, y = arm1_anchor_pos.y)
 
 # arm 2 definitions
 arm2_line_length = 300
 arm2_line_angle = 0
 arm2_anchor_pos = arm1_end_pos
-arm2_end_pos = pygame.Vector2(arm2_anchor_pos.x + arm2_line_length, arm2_anchor_pos.y)
+arm2_end_pos = pygame.Vector2(x = arm2_anchor_pos.x + arm2_line_length, y = arm2_anchor_pos.y)
+
+# endpoint definitions
+final_end_pos = pygame.Vector2(x = 0, y= 0)
 
 while running:
     # poll for events
@@ -45,6 +48,11 @@ while running:
     # arm 2 text
     arm2_angle_text = font.render(text = f"Arm 2 Angle: {arm2_line_angle}",antialias = True, color = "black")
     screen.blit(source = arm2_angle_text, dest = (10, 50))
+
+    # endpoint text
+    endpoint_angle_text = font.render(text = f"Endpoint pos: {final_end_pos.x}, {final_end_pos.y}",antialias = True, color = "black")
+    screen.blit(source = endpoint_angle_text, dest = (10, 90))
+    
 
     ### ARM DRAWING
 
@@ -79,7 +87,7 @@ while running:
     arm2_line_angle = arm2_line_angle % 360
     arm2_line_angle_rad = math.radians(arm2_line_angle)
 
-    ### REDEFINE ARM POS
+    ### REDEFINE ARM POS AND ENDPOINTS
 
     # redefine arm 1
     arm1_end_pos = pygame.Vector2(x = arm1_anchor_pos.x + arm1_line_length*math.cos(arm1_line_angle_rad), y = arm1_anchor_pos.y - arm1_line_length*math.sin(arm1_line_angle_rad))
@@ -88,7 +96,8 @@ while running:
     arm2_anchor_pos = arm1_end_pos
     arm2_end_pos = pygame.Vector2(x = arm2_anchor_pos.x + arm2_line_length*math.cos(arm2_line_angle_rad), y = arm2_anchor_pos.y - arm2_line_length*math.sin(arm2_line_angle_rad))
 
-    
+    final_end_pos = arm2_end_pos
+
     # flip() the display to work on screen
     pygame.display.flip()
 
