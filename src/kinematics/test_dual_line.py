@@ -12,6 +12,9 @@ font = pygame.font.Font(None, size = 36)
 
 ## ARM DEFINITIONS
 
+# universal arm definitions
+arm_thickness = 10
+
 # arm 1 defintions
 arm1_line_length = 300
 arm1_line_angle = 0
@@ -24,6 +27,9 @@ arm2_line_angle = 0
 arm2_anchor_pos = arm1_end_pos
 arm2_end_pos = pygame.Vector2(x = arm2_anchor_pos.x + arm2_line_length, y = arm2_anchor_pos.y)
 
+# hinge definitions
+hinge_size = 10
+
 # endpoint definitions
 final_end_pos = pygame.Vector2(x = 0, y= 0)
 
@@ -35,7 +41,7 @@ while running:
             running = False
 
     # fill screen with colour to wipe away anything from last frame
-    screen.fill(color = "grey")
+    screen.fill(color = "purple")
 
     ## GAME RENDERING
 
@@ -57,10 +63,19 @@ while running:
     ### ARM DRAWING
 
     # draw arm 1
-    pygame.draw.line(surface = screen, color = "black", start_pos = arm1_anchor_pos, end_pos = arm1_end_pos, width = 10)
+    pygame.draw.line(surface = screen, color = "black", start_pos = arm1_anchor_pos, end_pos = arm1_end_pos, width = arm_thickness)
+
+    # draw arm 1 hinge
+    pygame.draw.circle(surface = screen, color = "grey", center = arm1_anchor_pos, radius = hinge_size)
+
 
     # draw arm 2
-    pygame.draw.line(surface = screen, color = "green", start_pos = arm2_anchor_pos, end_pos = arm2_end_pos, width = 10)
+    pygame.draw.line(surface = screen, color = "green", start_pos = arm2_anchor_pos, end_pos = arm2_end_pos, width = arm_thickness)
+
+    # draw arm 2 hinge
+    pygame.draw.circle(surface = screen, color = "grey", center = arm2_anchor_pos, radius = hinge_size)
+
+
 
     ### ARM CONTROL
     keys = pygame.key.get_pressed()
