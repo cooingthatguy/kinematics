@@ -19,7 +19,7 @@ arm1_anchor_pos = pygame.Vector2(x = screen.get_width() / 2, y = screen.get_heig
 arm1_end_pos = pygame.Vector2(x = arm1_anchor_pos.x + arm1_line_length, y = arm1_anchor_pos.y)
 
 # arm 2 definitions
-arm2_line_length = 300
+arm2_line_length = 200
 arm2_line_angle = 0
 arm2_anchor_pos = arm1_end_pos
 arm2_end_pos = pygame.Vector2(x = arm2_anchor_pos.x + arm2_line_length, y = arm2_anchor_pos.y)
@@ -46,7 +46,7 @@ while running:
     screen.blit(source = arm1_angle_text, dest = (10, 10))
 
     # arm 2 text
-    arm2_angle_text = font.render(text = f"Arm 2 Angle: {arm2_line_angle}",antialias = True, color = "black")
+    arm2_angle_text = font.render(text = f"Arm 2 Angle: {arm2_line_angle}",antialias = True, color = "green")
     screen.blit(source = arm2_angle_text, dest = (10, 50))
 
     # endpoint text
@@ -60,7 +60,7 @@ while running:
     pygame.draw.line(surface = screen, color = "black", start_pos = arm1_anchor_pos, end_pos = arm1_end_pos, width = 10)
 
     # draw arm 2
-    pygame.draw.line(surface = screen, color = "black", start_pos = arm2_anchor_pos, end_pos = arm2_end_pos, width = 10)
+    pygame.draw.line(surface = screen, color = "green", start_pos = arm2_anchor_pos, end_pos = arm2_end_pos, width = 10)
 
     ### ARM CONTROL
     keys = pygame.key.get_pressed()
@@ -76,6 +76,12 @@ while running:
         arm2_line_angle += 60 * dt
     if keys[pygame.K_RIGHT]:
         arm2_line_angle -= 60 * dt
+
+    # reset arms
+    if keys[pygame.K_r]:
+            arm1_line_angle = 0 * dt
+            arm2_line_angle = 0 * dt
+    
 
     ### MATH CONVERSIONS
 
